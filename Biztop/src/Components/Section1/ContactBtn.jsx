@@ -8,7 +8,7 @@ const ContactBtn = () => {
         <AppointmentBtn />
         <div className="flex items-center gap-3">
           <div className="bg-lime-500 h-14 w-14 flex items-center justify-center rounded-full text-xl">
-            <i class="ri-phone-fill"></i>
+            <i className="ri-phone-fill"></i>
           </div>
           <div className="flex flex-col">
             <h1 className="text-gray-400">Call us</h1>

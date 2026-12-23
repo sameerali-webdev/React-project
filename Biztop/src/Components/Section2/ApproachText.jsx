@@ -10,7 +10,7 @@ const ApproachText = () => {
           </span>
           Our Approach
         </h3>
-        <h1 className="text-4xl font-semibold">
+        <h1 className="text-4xl text-[#073231] font-semibold">
           Essential feature for <br /> modern business <br /> success
         </h1>
       </div>

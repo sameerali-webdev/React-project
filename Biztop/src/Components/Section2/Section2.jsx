@@ -1,4 +1,4 @@
-import React from "react";
+
 import Approach from "./Approach";
 import Cards from "./Cards";
 

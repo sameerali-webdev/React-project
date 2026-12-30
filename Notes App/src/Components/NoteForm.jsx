@@ -1,16 +1,38 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Plus } from "lucide-react";
-import { Trash } from "lucide-react";
+
+import Cards from "./Cards";
+
+const noteRejex = /^(?=\S)(?!.*\s$)[\p{L}\p{N}\p{M}\p{P}\p{S} ]{1,120}$/u;
+const detailsRejex =
+  /^(?=[A-Za-z\u0900-\u097F])(?!.*(.)\1{3,})[A-Za-z0-9\u0900-\u097F\s.,!?;:'"()-]{2,2000}$/u;
 
 const NoteForm = () => {
   const [title, setTitle] = useState("");
   const [details, setDetails] = useState("");
+  const [error, setError] = useState("");
+  const [detailError, setDetailError] = useState("");
   const [note, setNote] = useState([]);
 
   const submitHandler = (e) => {
     e.preventDefault();
+    const trimmedTitle = title.trim();
+    if (!noteRejex.test(trimmedTitle)) {
+      setError("This field is required!");
+      return;
+    }
+
+    const trimmedDetails = details.trim();
+    if (!detailsRejex.test(trimmedDetails)) {
+      setDetailError("contains invalid characters!");
+      return;
+    }
+
+    setDetailError("");
+    setError("");
+
     const copyNote = [...note];
-    copyNote.push({ title, details });
+    copyNote.push({ title: trimmedTitle, details: trimmedDetails });
     setNote(copyNote);
 
     console.log(copyNote);
@@ -43,6 +65,7 @@ const NoteForm = () => {
                 setTitle(e.target.value);
               }}
             />
+            {error && <p className="text-red-600">{error}</p>}
             <textarea
               className="border rounded h-28 p-2"
               name=""
@@ -53,6 +76,7 @@ const NoteForm = () => {
                 setDetails(e.target.value);
               }}
             ></textarea>
+            {detailError && <p className="text-red-600">{detailError}</p>}
             <button className="bg-blue-700 w-fit px-3 py-1 rounded-lg text-white flex items-center cursor-pointer self-end">
               <Plus size={28} /> Add Note
             </button>
@@ -61,22 +85,7 @@ const NoteForm = () => {
         <div className="h-full flex flex-wrap justify-center gap-5 overflow-auto">
           {note.map((elem, idx) => {
             return (
-              <div key={idx}>
-                <div className="bg-white flex flex-col gap-4 w-2xs h-48 p-4 rounded-2xl">
-                  <h1 className="text-black font-semibold  text-lg">
-                    {elem.title}
-                  </h1>
-                  <p className="text-xs text-gray-600 mt-3 ">{elem.details}</p>
-                  <button
-                    onClick={() => {
-                      deleteNote(idx);
-                    }}
-                    className="flex items-center gap-2 w-fit bg-red-400 text-red-700 p-2 rounded cursor-pointer mt-4 text-sm "
-                  >
-                    <Trash size={20} /> Delete
-                  </button>
-                </div>
-              </div>
+              <Cards key={idx} title={elem.title} details={elem.details} />
             );
           })}
         </div>
